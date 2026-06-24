@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathi's Farm - Fresh Produce from Our Land to Your Table</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        farm: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        earth: {
+                            50: '#fefdf8',
+                            100: '#fdf8e8',
+                            200: '#f9eec5',
+                            300: '#f3de8a',
+                            400: '#ecc94b',
+                            500: '#dab637',
+                            600: '#b8960f',
+                            700: '#8a6f0b',
+                            800: '#6d580d',
+                            900: '#5a4911',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-body bg-farm-50 text-farm-950">
+
+    <!-- Notification Banner -->
+    <div id="notificationBanner" class="hidden bg-farm-700 text-white py-3 px-4 text-center relative">
+        <div class="container mx-auto flex items-center justify-center gap-2">
+            <i data-lucide="bell-ring" class="w-5 h-5 animate-bounce"></i>
+            <span id="bannerText" class="font-medium text-sm md:text-base"></span>
+            <button onclick="closeBanner()" class="absolute right-4 top-1/2 -translate-y-1/2 hover:opacity-70 transition-opacity">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-40 border-b border-farm-100">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#" onclick="showPage('home')" class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-farm-600 rounded-full flex items-center justify-center">
+                    <i data-lucide="sprout" class="w-6 h-6 text-white"></i>
+                </div>
+                <span class="font-display text-2xl font-bold text-farm-800">Pathi's <span class="text-farm-600">Farm</span></span>
+            </a>
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#" onclick="showPage('home')" class="nav-link active text-farm-700 font-medium hover:text-farm-600 transition-colors">Home</a>
+                <a href="#" onclick="showPage('products')" class="nav-link text-farm-700 font-medium hover:text-farm-600 transition-colors">Produce</a>
+                <a href="#" onclick="showPage('schedule')" class="nav-link text-farm-700 font-medium hover:text-farm-600 transition-colors">Farm Schedule</a>
+                <a href="#" onclick="showPage('about')" class="nav-link text-farm-700 font-medium hover:text-farm-600 transition-colors">About</a>
+                <button onclick="showPage('admin')" class="flex items-center gap-1 text-farm-600 font-medium hover:text-farm-800 transition-colors">
+                    <i data-lucide="shield" class="w-4 h-4"></i> Admin
+                </button>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-farm-700">
+                <i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-farm-100 pb-4">
+            <div class="container mx-auto px-4 flex flex-col gap-3 pt-3">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-farm-50 text-farm-700 font-medium">Home</a>
+                <a href="#" onclick="showPage('products'); toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-farm-50 text-farm-700 font-medium">Produce</a>
+                <a href="#" onclick="showPage('schedule'); toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-farm-50 text-farm-700 font-medium">Farm Schedule</a>
+                <a href="#" onclick="showPage('about'); toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-farm-50 text-farm-700 font-medium">About</a>
+                <a href="#" onclick="showPage('admin'); toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-farm-50 text-farm-600 font-medium flex items-center gap-2">
+                    <i data-lucide="shield" class="w-4 h-4"></i> Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HOME PAGE ============ -->
+    <div id="page-home" class="page">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-farm-600 via-farm-700 to-farm-900"></div>
+            <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><circle cx=%2230%22 cy=%2230%22 r=%221.5%22 fill=%22white%22/></svg>');"></div>
+            <div class="container mx-auto px-4 py-20 md:py-32 relative z-10">
+                <div class="grid md:grid-cols-2 gap-10 items-center">
+                    <div class="text-white">
+                        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-6">
+                            <i data-lucide="leaf" class="w-4 h-4 text-farm-300"></i>
+                            <span class="text-sm font-medium text-farm-200">100% Organic & Fresh</span>
+                        </div>
+                        <h1 class="font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
+                            From Our <span class="text-earth-400">Land</span> to Your <span class="text-earth-400">Table</span>
+                        </h1>
+                        <p class="text-farm-200 text-lg mb-8 leading-relaxed">Discover the freshest farm produce, pre-order your favorites, and get notified when Pathi heads to the farm. Freshness you can trust!</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="showPage('products')" class="bg-earth-500 hover:bg-earth-600 text-white font-semibold px-8 py-4 rounded-xl transition-all hover:shadow-lg hover:shadow-earth-500/25 flex items-center gap-2">
+                                <i data-lucide="shopping-basket" class="w-5 h-5"></i> Browse Produce
+                            </button>
+                            <button onclick="showPage('schedule')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-xl transition-all border border-white/20 flex items-center gap-2">
+                                <i data-lucide="calendar" class="w-5 h-5"></i> Farm Schedule
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="relative">
+                            <div class="w-full h-96 rounded-3xl overflow-hidden shadow-2xl">
+                                <img src="http://static.photos/agriculture/640x360/12" alt="Farm" class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl p-4 shadow-xl flex items-center gap-3">
+                                <div class="w-12 h-12 bg-farm-100 rounded-full flex items-center justify-center">
+                                    <i data-lucide="truck" class="w-6 h-6 text-farm-600"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-farm-800 text-sm">Farm Fresh Delivery</p>
+                                    <p class="text-farm-600 text-xs">Next visit: <span id="heroNextVisit">Loading...</span></p>
+                                </div>
+                            </div>
+                            <div class="absolute -top-4 -right-4 bg-white rounded-2xl p-4 shadow-xl">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-10 h-10 bg-earth-100 rounded-full flex items-center justify-center">
+                                        <i data-lucide="star" class="w-5 h-5 text-earth-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-farm-800">Trusted</p>
+                                        <p class="text-xs text-farm-600">Organic Produce</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-farm-50 to-transparent"></div>
+        </section>
+
+        <!-- Stats -->
+        <section class="container mx-auto px-4 -mt-8 relative z-10 mb-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-farm-100 text-center">
+                    <div class="w-10 h-10 bg-farm-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="salad" class="w-5 h-5 text-farm-600"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-farm-800" id="statProducts">0</p>
+                    <p class="text-sm text-farm-600">Products</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-farm-100 text-center">
+                    <div class="w-10 h-10 bg-earth-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="users" class="w-5 h-5 text-earth-600"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-farm-800" id="statCustomers">0</p>
+                    <p class="text-sm text-farm-600">Happy Customers</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-farm-100 text-center">
+                    <div class="w-10 h-10 bg-farm-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="calendar-check" class="w-5 h-5 text-farm-600"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-farm-800" id="statVisits">0</p>
+                    <p class="text-sm text-farm-600">Farm Visits</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 shadow-md border border-farm-100 text-center">
+                    <div class="w-10 h-10 bg-earth-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <i data-lucide="award" class="w-5 h-5 text-earth-600"></i>
+                    </div>
+                    <p class="text-2xl font-bold text-farm-800">100%</p>
+                    <p class="text-sm text-farm-600">Organic</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="container mx-auto px-4 mb-16">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-farm-100 text-farm-700 text-sm font-semibold px-4 py-1 rounded-full mb-3">Fresh Picks</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-farm-900">What's Available Now</h2>
+                <p class="text-farm-600 mt-2">Fresh from Pathi's Farm — order now or pre-order for next visit</p>
+            </div>
+            <div id="homeProducts" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Products injected by JS -->
+            </div>
+            <div class="text-center mt-8">
+                <button onclick="showPage('products')" class="bg-farm-600 hover:bg-farm-700 text-white font-semibold px-8 py-3 rounded-xl transition-all hover:shadow-lg flex items-center gap-2 mx-auto">
+                    View All Produce <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Upcoming Schedule Preview -->
+        <section class="bg-farm-800 py-16 mb-16">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-10">
+                    <span class="inline-block bg-farm-700 text-farm-200 text-sm font-semibold px-4 py-1 rounded-full mb-3">Farm Schedule</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-white">When is Pathi at the Farm?</h2>
+                    <p class="text-farm-300 mt-2">Plan your orders around her visits</p>
+                </div>
+                <div id="homeSchedule" class="grid md:grid-cols-3 gap-4">
+                    <!-- Schedule injected by JS -->
+                </div>
+                <div class="text-center mt-8">
+                    <button onclick="showPage('schedule')" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-8 py-3 rounded-xl transition-all border border-white/20 flex items-center gap-2 mx-auto">
+                        View Full Schedule <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it Works -->
+        <section class="container mx-auto px-4 mb-16">
+            <div class="text-center mb-10">
+                <span class="inline-block bg-farm-100 text-farm-700 text-sm font-semibold px-4 py-1 rounded-full mb-3">Simple Process</span>
+                <h2 class="font-display text-3xl md:text-4xl font-bold text-farm-900">How It Works</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-farm-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="search" class="w-8 h-8 text-farm-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-farm-800 mb-2">Browse Produce</h3>
+                    <p class="text-farm-600">Explore our selection of fresh, organic farm produce available now or coming soon.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-earth-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="shopping-cart" class="w-8 h-8 text-earth-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-farm-800 mb-2">Order or Pre-Order</h3>
+                    <p class="text-farm-600">Place your order for available items or pre-order for Pathi's next farm visit.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-farm-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="package-check" class="w-8 h-8 text-farm-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-farm-800 mb-2">Get Your Delivery</h3>
+                    <p class="text-farm-600">Receive your fresh produce delivered right to your doorstep after the farm visit.</p>
+                </div>
+            </div>
+        </section>
+        <!-- ============ FOOTER ============ -->
+    <footer class="bg-farm-900 text-farm-300 py-12 mt-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-farm-700 rounded-full flex items-center justify-center">
+                            <i data-lucide="sprout" class="w-6 h-6 text-farm-300"></i>
+                        </div>
+                        <span class="font-display text-2xl font-bold text-white">Pathi's <span class="text-farm-400">Farm</span></span>
+                    </div>
+                    <p class="text-farm-400 text-sm leading-relaxed">Fresh, organic produce grown with love. From our land to your table.</p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Quick Links</h4>
+                    <div class="flex flex-col gap-2">
+                        <a href="#" onclick="showPage('home')" class="text-farm-400 hover:text-white transition-colors text-sm">Home</a>
+                        <a href="#" onclick="showPage('products')" class="text-farm-400 hover:text-white transition-colors text-sm">Produce</a>
+                        <a href="#" onclick="showPage('schedule')" class="text-farm-400 hover:text-white transition-colors text-sm">Farm Schedule</a>
+                        <a href="#" onclick="showPage('about')" class="text-farm-400 hover:text-white transition-colors text-sm">About</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Contact</h4>
+                    <div class="flex flex-col gap-2 text-sm text-farm-400">
+                        <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> + 263 715 343 409</div>
+                        <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> hello@pathisfarm.com</div>
+                        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Zimbabwe</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-farm-800 pt-6 text-center text-farm-500 text-sm">
+                &copy; 2026 Pathi's Farm. All rights reserved.<br>
+                Wrote By MUTSARA
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- ============ PRODUCTS PAGE ============ -->
+    <div id="page-products" class="page hidden">
+        <section class="container mx-auto px-4 py-10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+                <div>
+                    <h1 class="font-display text-3xl md:text-4xl font-bold text-farm-900">Fresh Produce</h1>
+                    <p class="text-farm-600 mt-1">Browse all available and upcoming farm produce</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProducts('all')" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-farm-600 text-white transition-all">All</button>
+                    <button onclick="filterProducts('available')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-farm-100 text-farm-700 hover:bg-farm-200 transition-all">Available Now</button>
+                    <button onclick="filterProducts('preorder')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-earth-100 text-earth-700 hover:bg-earth-200 transition-all">Pre-Order</button>
+                </div>
+            </div>
+            <div id="allProducts" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Products injected by JS -->
+            </div>
+        </section>
+    </div>
+
+    <!-- ============ SCHEDULE PAGE ============ -->
+    <div id="page-schedule" class="page hidden">
+        <section class="container mx-auto px-4 py-10">
+            <div class="text-center mb-10">
+                <h1 class="font-display text-3xl md:text-4xl font-bold text-farm-900">Farm Visit Schedule</h1>
+                <p class="text-farm-600 mt-2">Know when Pathi is heading to the farm so you can plan your orders</p>
+            </div>
+            <div id="fullSchedule" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Schedule injected by JS -->
+            </div>
+            <div id="noSchedule" class="hidden text-center py-16">
+                <div class="w-20 h-20 bg-farm-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="calendar-x" class="w-10 h-10 text-farm-400"></i>
+                </div>
+                <h3 class="font-display text-xl font-bold text-farm-800 mb-2">No Scheduled Visits</h3>
+                <p class="text-farm-600">Check back soon! Pathi will announce her next farm visit.</p>
+            </div>
+        </section>
+        <!-- ============ FOOTER ============ -->
+    <footer class="bg-farm-900 text-farm-300 py-12 mt-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-farm-700 rounded-full flex items-center justify-center">
+                            <i data-lucide="sprout" class="w-6 h-6 text-farm-300"></i>
+                        </div>
+                        <span class="font-display text-2xl font-bold text-white">Pathi's <span class="text-farm-400">Farm</span></span>
+                    </div>
+                    <p class="text-farm-400 text-sm leading-relaxed">Fresh, organic produce grown with love. From our land to your table.</p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Quick Links</h4>
+                    <div class="flex flex-col gap-2">
+                        <a href="#" onclick="showPage('home')" class="text-farm-400 hover:text-white transition-colors text-sm">Home</a>
+                        <a href="#" onclick="showPage('products')" class="text-farm-400 hover:text-white transition-colors text-sm">Produce</a>
+                        <a href="#" onclick="showPage('schedule')" class="text-farm-400 hover:text-white transition-colors text-sm">Farm Schedule</a>
+                        <a href="#" onclick="showPage('about')" class="text-farm-400 hover:text-white transition-colors text-sm">About</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Contact</h4>
+                    <div class="flex flex-col gap-2 text-sm text-farm-400">
+                        <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> + 263 715 343 409</div>
+                        <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> hello@pathisfarm.com</div>
+                        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Zimbabwe</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-farm-800 pt-6 text-center text-farm-500 text-sm">
+                &copy; 2026 Pathi's Farm. All rights reserved.<br>
+                Wrote By MUTSARA
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- ============ ABOUT PAGE ============ -->
+    <div id="page-about" class="page hidden">
+        <section class="container mx-auto px-4 py-10">
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+                    <div>
+                        <div class="rounded-3xl overflow-hidden shadow-xl">
+                            <img src="http://static.photos/agriculture/640x360/25" alt="Pathi's Farm" class="w-full h-80 object-cover">
+                        </div>
+                    </div>
+                    <div>
+                        <span class="inline-block bg-farm-100 text-farm-700 text-sm font-semibold px-4 py-1 rounded-full mb-4">Our Story</span>
+                        <h1 class="font-display text-3xl md:text-4xl font-bold text-farm-900 mb-4">About Pathi's Farm</h1>
+                        <p class="text-farm-600 leading-relaxed mb-4">Pathi's Farm is a lovingly tended farm that produces the freshest organic vegetables, fruits, and produce. With years of dedication to sustainable farming, Auntie Pathi brings the best from the soil to your table.</p>
+                        <p class="text-farm-600 leading-relaxed">Every product is grown with care, harvested at peak freshness, and delivered with love. When you buy from Pathi's Farm, you're not just getting produce — you're getting a piece of our heart.</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-farm-100 text-center">
+                        <div class="w-14 h-14 bg-farm-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="leaf" class="w-7 h-7 text-farm-600"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-farm-800 mb-2">100% Organic</h3>
+                        <p class="text-farm-600 text-sm">No chemicals, no pesticides. Just pure, natural goodness from the earth.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-farm-100 text-center">
+                        <div class="w-14 h-14 bg-earth-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="heart-handshake" class="w-7 h-7 text-earth-600"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-farm-800 mb-2">Farm to Table</h3>
+                        <p class="text-farm-600 text-sm">Minimal steps between harvest and your kitchen for maximum freshness.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-farm-100 text-center">
+                        <div class="w-14 h-14 bg-farm-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="hand-heart" class="w-7 h-7 text-farm-600"></i>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-farm-800 mb-2">Grown with Love</h3>
+                        <p class="text-farm-600 text-sm">Every plant is tended with care and passion by Pathi herself.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ============ FOOTER ============ -->
+    <footer class="bg-farm-900 text-farm-300 py-12 mt-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-farm-700 rounded-full flex items-center justify-center">
+                            <i data-lucide="sprout" class="w-6 h-6 text-farm-300"></i>
+                        </div>
+                        <span class="font-display text-2xl font-bold text-white">Pathi's <span class="text-farm-400">Farm</span></span>
+                    </div>
+                    <p class="text-farm-400 text-sm leading-relaxed">Fresh, organic produce grown with love. From our land to your table.</p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Quick Links</h4>
+                    <div class="flex flex-col gap-2">
+                        <a href="#" onclick="showPage('home')" class="text-farm-400 hover:text-white transition-colors text-sm">Home</a>
+                        <a href="#" onclick="showPage('products')" class="text-farm-400 hover:text-white transition-colors text-sm">Produce</a>
+                        <a href="#" onclick="showPage('schedule')" class="text-farm-400 hover:text-white transition-colors text-sm">Farm Schedule</a>
+                        <a href="#" onclick="showPage('about')" class="text-farm-400 hover:text-white transition-colors text-sm">About</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Contact</h4>
+                    <div class="flex flex-col gap-2 text-sm text-farm-400">
+                        <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> + 263 715 343 409</div>
+                        <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> hello@pathisfarm.com</div>
+                        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Zimbabwe</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-farm-800 pt-6 text-center text-farm-500 text-sm">
+                &copy; 2026 Pathi's Farm. All rights reserved.<br>
+                Wrote By MUTSARA
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- ============ ADMIN PAGE ============ -->
+    <div id="page-admin" class="page hidden">
+        <!-- Admin Login -->
+        <div id="adminLogin" class="container mx-auto px-4 py-20">
+            <div class="max-w-md mx-auto">
+                <div class="bg-white rounded-3xl shadow-xl p-8 border border-farm-100">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-farm-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-farm-600"></i>
+                        </div>
+                        <h2 class="font-display text-2xl font-bold text-farm-900">Admin Access</h2>
+                        <p class="text-farm-600 text-sm mt-1">Enter the admin password to continue</p>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-farm-700 mb-1">Password</label>
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" class="w-full px-4 py-3 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all" onkeydown="if(event.key==='Enter')adminLogin()">
+                    </div>
+                    <div id="loginError" class="hidden mb-4 bg-red-50 text-red-600 text-sm p-3 rounded-lg flex items-center gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                        <span>Incorrect password. Try again.</span>
+                    </div>
+                    <button onclick="attemptAdminLogin()" class="w-full bg-farm-600 hover:bg-farm-700 text-white font-semibold py-3 rounded-xl transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-5 h-5"></i> Login
+                    </button>
+                    <p class="text-xs text-farm-500 text-center mt-4">Default password: <code class="bg-farm-100 px-2 py-0.5 rounded">pathi2026</code></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden">
+            <div class="container mx-auto px-4 py-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+                    <div>
+                        <h1 class="font-display text-2xl md:text-3xl font-bold text-farm-900">Admin Dashboard</h1>
+                        <p class="text-farm-600 text-sm">Manage your farm products, orders, and schedule</p>
+                    </div>
+                    <button onclick="adminLogout()" class="flex items-center gap-2 text-red-600 hover:text-red-700 font-medium text-sm">
+                        <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+                    </button>
+                </div>
+
+                <!-- Admin Tabs -->
+                <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+                    <button onclick="showAdminTab('products')" class="admin-tab active whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium bg-farm-600 text-white transition-all">Manage Products</button>
+                    <button onclick="showAdminTab('orders')" class="admin-tab whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium bg-farm-100 text-farm-700 hover:bg-farm-200 transition-all">
+                        Orders <span id="orderCount" class="ml-1 bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button onclick="showAdminTab('schedule')" class="admin-tab whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium bg-farm-100 text-farm-700 hover:bg-farm-200 transition-all">Farm Schedule</button>
+                    <button onclick="showAdminTab('notifications')" class="admin-tab whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium bg-farm-100 text-farm-700 hover:bg-farm-200 transition-all">Notifications</button>
+                </div>
+
+                <!-- Manage Products Tab -->
+                <div id="adminTab-products" class="admin-tab-content">
+                    <div class="bg-white rounded-2xl shadow-md border border-farm-100 p-6 mb-6">
+                        <h3 class="font-display text-lg font-bold text-farm-800 mb-4" id="productFormTitle">Add New Product</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Product Name</label>
+                                <input type="text" id="prodName" placeholder="e.g., Tomatoes" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Category</label>
+                                <select id="prodCategory" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all bg-white">
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="greens">Leafy Greens</option>
+                                    <option value="tubers">Tubers & Roots</option>
+                                    <option value="herbs">Herbs</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Price (per unit)</label>
+                                <input type="text" id="prodPrice" placeholder="e.g., $2.50" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Status</label>
+                                <select id="prodStatus" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all bg-white">
+                                    <option value="available">Available Now</option>
+                                    <option value="preorder">Pre-Order</option>
+                                    <option value="soldout">Sold Out</option>
+                                </select>
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Description</label>
+                                <textarea id="prodDesc" placeholder="Describe the product..." class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all" rows="2"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Delivery Info</label>
+                                <input type="text" id="prodDelivery" placeholder="e.g., Available for pickup next Monday" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Quantity Available</label>
+                                <input type="text" id="prodQty" placeholder="e.g., 50 baskets" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Image URL (optional)</label>
+                                <input type="text" id="prodImage" placeholder="Leave blank for default image" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all">
+                            </div>
+                        </div>
+                        <input type="hidden" id="editProdId" value="">
+                        <div class="flex gap-3 mt-4">
+                            <button onclick="saveProduct()" class="bg-farm-600 hover:bg-farm-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all flex items-center gap-2">
+                                <i data-lucide="save" class="w-4 h-4"></i> Save Product
+                            </button>
+                            <button onclick="resetProductForm()" class="bg-farm-100 hover:bg-farm-200 text-farm-700 font-medium px-6 py-2.5 rounded-xl transition-all">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-md border border-farm-100 overflow-hidden">
+                        <div class="p-4 border-b border-farm-100 flex items-center justify-between">
+                            <h3 class="font-display font-bold text-farm-800">Product List</h3>
+                            <span id="prodListCount" class="text-sm text-farm-600"></span>
+                        </div>
+                        <div id="adminProductList" class="divide-y divide-farm-100">
+                            <!-- Products injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="adminTab-orders" class="admin-tab-content hidden">
+                    <div class="bg-white rounded-2xl shadow-md border border-farm-100 overflow-hidden">
+                        <div class="p-4 border-b border-farm-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                            <h3 class="font-display font-bold text-farm-800">Customer Orders</h3>
+                            <div class="flex gap-2">
+                                <button onclick="filterOrders('all')" class="order-filter-btn active text-xs px-3 py-1 rounded-full bg-farm-600 text-white">All</button>
+                                <button onclick="filterOrders('pending')" class="order-filter-btn text-xs px-3 py-1 rounded-full bg-yellow-100 text-yellow-700">Pending</button>
+                                <button onclick="filterOrders('confirmed')" class="order-filter-btn text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-700">Confirmed</button>
+                                <button onclick="filterOrders('delivered')" class="order-filter-btn text-xs px-3 py-1 rounded-full bg-green-100 text-green-700">Delivered</button>
+                            </div>
+                        </div>
+                        <div id="adminOrderList" class="divide-y divide-farm-100">
+                            <!-- Orders injected by JS -->
+                        </div>
+                        <div id="noOrders" class="hidden text-center py-12">
+                            <i data-lucide="inbox" class="w-12 h-12 text-farm-300 mx-auto mb-3"></i>
+                            <p class="text-farm-600">No orders yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Tab -->
+                <div id="adminTab-schedule" class="admin-tab-content hidden">
+                    <div class="bg-white rounded-2xl shadow-md border border-farm-100 p-6 mb-6">
+                        <h3 class="font-display text-lg font-bold text-farm-800 mb-4" id="scheduleFormTitle">Add Farm Visit</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Visit Date</label>
+                                <input type="date" id="visitDate" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Expected Return/Delivery Date</label>
+                                <input type="date" id="deliveryDate" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Notes</label>
+                                <input type="text" id="visitNotes" placeholder="e.g., Will harvest tomatoes and cabbages" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-farm-700 mb-1">Status</label>
+                                <select id="visitStatus" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all bg-white">
+                                    <option value="upcoming">Upcoming</option>
+                                    <option value="onthefarm">On the Farm</option>
+                                    <option value="completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input type="hidden" id="editVisitId" value="">
+                        <div class="flex gap-3 mt-4">
+                            <button onclick="saveVisit()" class="bg-farm-600 hover:bg-farm-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all flex items-center gap-2">
+                                <i data-lucide="save" class="w-4 h-4"></i> Save Visit
+                            </button>
+                            <button onclick="resetVisitForm()" class="bg-farm-100 hover:bg-farm-200 text-farm-700 font-medium px-6 py-2.5 rounded-xl transition-all">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-md border border-farm-100 overflow-hidden">
+                        <div class="p-4 border-b border-farm-100">
+                            <h3 class="font-display font-bold text-farm-800">Scheduled Visits</h3                        </div>
+                        <div id="adminScheduleList" class="divide-y divide-farm-100">
+                            <!-- Schedule injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div id="adminTab-notifications" class="admin-tab-content hidden">
+                    <div class="bg-white rounded-2xl shadow-md border border-farm-100 p-6">
+                        <h3 class="font-display text-lg font-bold text-farm-800 mb-4">Send Notification to Customers</h3>
+                        <p class="text-farm-600 text-sm mb-4">This notification will appear at the top of the website for all visitors.</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-farm-700 mb-1">Notification Message</label>
+                            <textarea id="notifMessage" placeholder="e.g., I'm heading to the farm tomorrow! Place your pre-orders now!" class="w-full px-4 py-2.5 border border-farm-200 rounded-xl focus:ring-2 focus:ring-farm-500 focus:border-farm-500 outline-none transition-all" rows="3"></textarea>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="sendNotification()" class="bg-farm-600 hover:bg-farm-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-all flex items-center gap-2">
+                                <i data-lucide="bell-ring" class="w-4 h-4"></i> Send Notification
+                            </button>
+                            <button onclick="clearNotification()" class="bg-red-100 hover:bg-red-200 text-red-700 font-medium px-6 py-2.5 rounded-xl transition-all flex items-center gap-2">
+                                <i data-lucide="bell-off" class="w-4 h-4"></i> Clear Notification
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ PRODUCT MODAL ============ -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeProductModal()"></div>
+        <div class="relative h-full overflow-y-auto flex items-start justify-center p-4 pt-10 md:pt-20">
+            <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full relative animate-modalIn">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all shadow-md">
+                    <i data-lucide="x" class="w-5 h-5 text-farm-700"></i>
+                </button>
+                <div id="modalContent">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ORDER TOAST ============ -->
+    <div id="orderToast" class="fixed bottom-6 right-6 z-50 hidden">
+        <div class="bg-farm-700 text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 animate-slideUp">
+            <i data-lucide="check-circle" class="w-6 h-6 text-farm-300"></i>
+            <span id="toastMessage" class="font-medium"></span>
+        </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-farm-900 text-farm-300 py-12 mt-10">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-farm-700 rounded-full flex items-center justify-center">
+                            <i data-lucide="sprout" class="w-6 h-6 text-farm-300"></i>
+                        </div>
+                        <span class="font-display text-2xl font-bold text-white">Pathi's <span class="text-farm-400">Farm</span></span>
+                    </div>
+                    <p class="text-farm-400 text-sm leading-relaxed">Fresh, organic produce grown with love. From our land to your table.</p>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Quick Links</h4>
+                    <div class="flex flex-col gap-2">
+                        <a href="#" onclick="showPage('home')" class="text-farm-400 hover:text-white transition-colors text-sm">Home</a>
+                        <a href="#" onclick="showPage('products')" class="text-farm-400 hover:text-white transition-colors text-sm">Produce</a>
+                        <a href="#" onclick="showPage('schedule')" class="text-farm-400 hover:text-white transition-colors text-sm">Farm Schedule</a>
+                        <a href="#" onclick="showPage('about')" class="text-farm-400 hover:text-white transition-colors text-sm">About</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display font-bold text-white mb-4">Contact</h4>
+                    <div class="flex flex-col gap-2 text-sm text-farm-400">
+                        <div class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> + 263 715 343 409</div>
+                        <div class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> hello@pathisfarm.com</div>
+                        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Zimbabwe</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-farm-800 pt-6 text-center text-farm-500 text-sm">
+                &copy; 2026 Pathi's Farm. All rights reserved. Made with 🌱 and ❤️
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
